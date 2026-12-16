@@ -4,7 +4,7 @@ public class Dvd extends Pelicula{
     private String region;
     private boolean incluyeExtras;
 
-    public Dvd(int id, String titulo, int ano, double precioBase, int stock, String director, String genero, String region, boolean incluyeExtras) {
+    public Dvd(int id, String titulo, int ano, double precioBase, int stock, String director, Genero genero, String region, boolean incluyeExtras) {
         super(id, titulo, ano, precioBase, stock, director, genero);
         setRegion(region);
         setIncluyeExtras(incluyeExtras);

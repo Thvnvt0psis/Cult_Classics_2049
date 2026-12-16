@@ -4,7 +4,7 @@ public class Vhs extends Pelicula{
     private String estadoCinta;
     private boolean esEdicionColeccionista;
 
-    public Vhs(int id, String titulo, int ano, double precioBase, int stock, String director, String genero, String estadoCinta, boolean esEdicionColeccionista) {
+    public Vhs(int id, String titulo, int ano, double precioBase, int stock, String director, Genero genero, String estadoCinta, boolean esEdicionColeccionista) {
         super(id, titulo, ano, precioBase, stock, director, genero);
         setEstadoCinta(estadoCinta);
         setEsEdicionColeccionista(esEdicionColeccionista);
