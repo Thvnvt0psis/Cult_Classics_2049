@@ -9,9 +9,9 @@ public abstract class Pelicula implements Vendible {
     private double precioBase;
     private int stock;
     private String director;
-    private String genero;
+    private Genero genero;
 
-    public Pelicula(int id, String titulo, int ano, double precioBase, int stock, String director, String genero) {
+    public Pelicula(int id, String titulo, int ano, double precioBase, int stock, String director, Genero genero) {
         setId(id);
         setTitulo(titulo);
         setAno(ano);
@@ -109,15 +109,15 @@ public abstract class Pelicula implements Vendible {
         this.director = director.trim();
     }
 
-    public String getGenero() {
+    public Genero getGenero() {
         return genero;
     }
 
-    public void setGenero(String genero) {
-        if(genero == null || genero.isBlank()){
+    public void setGenero(Genero genero) {
+        if(genero == null){
             throw new IllegalArgumentException("El genero no puede estar vacio.");
         }
-        this.genero = genero.trim();
+        this.genero = genero;
     }
     @Override
     public String toString(){        return titulo + "(" + ano + ")";
