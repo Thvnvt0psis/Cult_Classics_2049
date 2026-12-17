@@ -47,7 +47,7 @@ public abstract class Pelicula implements Vendible {
     }
 
     public void setId(int id) {
-        if(id <= 0){
+        if(id < 0){
             throw new IllegalArgumentException("El ID debe ser mayor a 0.");
         }
         this.id =id;
