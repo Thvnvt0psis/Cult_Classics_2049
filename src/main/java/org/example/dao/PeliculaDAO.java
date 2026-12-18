@@ -1,5 +1,6 @@
 package org.example.dao;
 
+import org.example.Model.Genero;
 import org.example.Model.Pelicula;
 
 import java.sql.SQLException;
@@ -11,4 +12,5 @@ public interface PeliculaDAO {
     void insertar (Pelicula pelicula) throws SQLException;
     void actualizar (Pelicula pelicula) throws SQLException;
     void eliminar (int id) throws SQLException;
+    List<Genero> listarGeneros() throws SQLException;
 }
