@@ -4,19 +4,21 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.example.controller.CatalogoController;
+import org.example.dao.PeliculaDAOJDBC;
+import org.example.dao.PeliculaRepository;
 
 import java.io.IOException;
 
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CatalogoView.fxml"));
         Parent root = loader.load();
+
+        CatalogoController controller = loader.getController();
+        controller.setRepository(new PeliculaRepository(new PeliculaDAOJDBC()));
 
         Scene scene = new Scene(root, 900, 600);
         primaryStage.setTitle("Cult Classics 2049 - Catálogo");
