@@ -6,21 +6,17 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
-<VBox prefHeight="600.0" prefWidth="900.0" spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CatalogoController">
+<VBox prefHeight="600.0" prefWidth="900.0" spacing="10.0" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CatalogoController">
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
     <children>
-        <Text text="Cult Classics 2049">
-            <font>
-                <Font name="Javanese Text" size="18.0" />
-            </font>
-        </Text>
+        <Region styleClass="logo" />
 
         <TableView fx:id="tablaPeliculas" VBox.vgrow="ALWAYS">
             <columns>
@@ -37,10 +33,13 @@
 
         <HBox spacing="10.0">
             <children>
+                <TextField fx:id="txtBuscar" prefWidth="200.0" promptText="Buscar por título o director" />
                 <ComboBox fx:id="cmbFormato" onAction="#onFiltrarFormato" prefWidth="160.0" promptText="Tipo de Formato" />
-                <Button mnemonicParsing="false" onAction="#onModificar" prefWidth="90.0" text="Modificar" />
-                <Button mnemonicParsing="false" onAction="#onLimpiar" prefWidth="90.0" text="Limpiar" />
-                <Button mnemonicParsing="false" onAction="#onActualizar" prefWidth="90.0" text="Actualizar" />
+                <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onAgregar" prefWidth="90.0" text="Agregar" />
+                <Button fx:id="btnModificar" mnemonicParsing="false" onAction="#onModificar" prefWidth="90.0" text="Modificar" />
+                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" prefWidth="90.0" text="Eliminar" />
+                <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#onLimpiar" prefWidth="90.0" text="Limpiar" />
+                <Button fx:id="btnActualizar" mnemonicParsing="false" onAction="#onActualizar" prefWidth="90.0" text="Actualizar" />
             </children>
         </HBox>
 

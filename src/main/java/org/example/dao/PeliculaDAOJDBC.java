@@ -64,7 +64,10 @@ public class PeliculaDAOJDBC implements PeliculaDAO{
 
             cargarParametrosComunes(ps, p);
 
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No se pudo insertar la película: " + p.getTitulo());
+            }
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
                     p.setId(keys.getInt(1));
@@ -85,7 +88,10 @@ public class PeliculaDAOJDBC implements PeliculaDAO{
 
             cargarParametrosComunes(ps, p);
             ps.setInt(12, p.getId());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No existe una película con código " + p.getId());
+            }
         }
     }
 
@@ -97,8 +103,27 @@ public class PeliculaDAOJDBC implements PeliculaDAO{
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No existe una película con código " + id);
+            }
         }
+    }
+
+    @Override
+    public List<Genero> listarGeneros() throws SQLException {
+        List<Genero> lista = new ArrayList<>();
+        String sql = "SELECT id_genero, nombre FROM genero ORDER BY nombre";
+
+        try (Connection conn = ConexionDB.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(new Genero(rs.getInt("id_genero"), rs.getString("nombre")));
+            }
+        }
+        return lista;
     }
 
     private void cargarParametrosComunes(PreparedStatement ps, Pelicula p) throws SQLException {

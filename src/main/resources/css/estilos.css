@@ -1,0 +1,245 @@
+.root {
+    -bb-azul: #003DA5;
+    -bb-azul-claro: #4D7FD1;
+    -bb-azul-oscuro: #001A4D;
+    -bb-amarillo: #FFD300;
+    -bb-amarillo-suave: #FFF6C7;
+    -w95-gris: #C0C0C0;
+    -w95-gris-claro: #DFDFDF;
+    -w95-gris-oscuro: #808080;
+
+    -fx-font-family: "Microsoft Sans Serif", "Tahoma", sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: -w95-gris;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+
+    -fx-border-color: -bb-azul, -bb-amarillo;
+    -fx-border-width: 20 0 0 0, 4 0 0 0;
+    -fx-border-insets: 0, 20 0 0 0;
+}
+
+.root > .text {
+    -fx-fill: -bb-azul;
+    -fx-font-family: "Arial Black", "Microsoft Sans Serif", sans-serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.label {
+    -fx-text-fill: black;
+}
+
+.button {
+    -fx-background-color: -w95-gris;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #FFFFFF #000000 #000000 #FFFFFF,
+    -w95-gris-claro -w95-gris-oscuro -w95-gris-oscuro -w95-gris-claro;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-text-fill: black;
+    -fx-padding: 4 10 4 10;
+}
+
+.button:hover {
+    -fx-text-fill: -bb-azul;
+}
+
+.button:pressed {
+    -fx-border-color: #000000 #FFFFFF #FFFFFF #000000,
+    -w95-gris-oscuro -w95-gris-claro -w95-gris-claro -w95-gris-oscuro;
+    -fx-padding: 5 9 3 11;
+}
+
+.button:default {
+    -fx-background-color: -bb-amarillo;
+    -fx-font-weight: bold;
+    -fx-text-fill: -bb-azul;
+}
+
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: -w95-gris-oscuro #FFFFFF #FFFFFF -w95-gris-oscuro,
+    #000000 -w95-gris-claro -w95-gris-claro #000000;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-text-fill: black;
+    -fx-prompt-text-fill: -w95-gris-oscuro;
+    -fx-highlight-fill: -bb-azul;
+    -fx-highlight-text-fill: -bb-amarillo;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: -w95-gris-oscuro #FFFFFF #FFFFFF -w95-gris-oscuro,
+    #000000 -w95-gris-claro -w95-gris-claro #000000;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: -w95-gris;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #FFFFFF #000000 #000000 #FFFFFF,
+    -w95-gris-claro -w95-gris-oscuro -w95-gris-oscuro -w95-gris-claro;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-padding: 4 5 4 5;
+}
+
+.combo-box .arrow {
+    -fx-background-color: black;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #000000, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 0;
+    -fx-effect: null;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: -bb-azul;
+    -fx-text-fill: -bb-amarillo;
+}
+
+.check-box {
+    -fx-text-fill: black;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: -w95-gris-oscuro #FFFFFF #FFFFFF -w95-gris-oscuro,
+    #000000 -w95-gris-claro -w95-gris-claro #000000;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-padding: 3;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: black;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: -w95-gris-oscuro #FFFFFF #FFFFFF -w95-gris-oscuro,
+    #000000 -w95-gris-claro -w95-gris-claro #000000;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -bb-azul;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -bb-azul;
+    -fx-background-insets: 0;
+    -fx-border-color: -bb-azul-claro -bb-azul-oscuro -bb-azul-oscuro -bb-azul-claro;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -bb-amarillo;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-text-background-color: black;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -bb-amarillo-suave;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: white;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -bb-azul;
+    -fx-text-background-color: -bb-amarillo;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -w95-gris-oscuro;
+}
+
+.table-view .corner {
+    -fx-background-color: -w95-gris;
+}
+
+.scroll-bar {
+    -fx-background-color: -w95-gris-claro;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb,
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: -w95-gris;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #FFFFFF #000000 #000000 #FFFFFF,
+    -w95-gris-claro -w95-gris-oscuro -w95-gris-oscuro -w95-gris-claro;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 4;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: black;
+}
+
+#lblEstado {
+    -fx-padding: 2 6 2 6;
+    -fx-max-width: 10000;
+    -fx-border-color: -w95-gris-oscuro #FFFFFF #FFFFFF -w95-gris-oscuro;
+    -fx-border-width: 1;
+}
+
+/* Logo del catálogo: PNG con fondo transparente en resources/images */
+.logo {
+    -fx-background-image: url("../images/logo_cult_classics.png");
+    -fx-background-size: contain;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: left center;
+    -fx-min-height: 110px;
+    -fx-pref-height: 110px;
+    -fx-max-height: 110px;
+}

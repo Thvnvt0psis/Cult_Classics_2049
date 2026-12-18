@@ -1,5 +1,6 @@
 package org.example.dao;
 
+import org.example.Model.Genero;
 import org.example.Model.Pelicula;
 
 import java.sql.SQLException;
@@ -11,10 +12,6 @@ public class PeliculaRepository {
 
     public List<Pelicula> listarTodas() throws SQLException {
         return dao.listarTodas();
-    }
-
-    public PeliculaRepository() {
-        this.dao = new PeliculaDAOJDBC();
     }
 
     public PeliculaRepository(PeliculaDAO dao) {
@@ -35,5 +32,9 @@ public class PeliculaRepository {
 
     public void eliminar(int id) throws SQLException {
         dao.eliminar(id);
+    }
+
+    public List<Genero> listarGeneros() throws SQLException {
+        return dao.listarGeneros();
     }
 }

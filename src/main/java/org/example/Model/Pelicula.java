@@ -48,7 +48,7 @@ public abstract class Pelicula implements Vendible {
 
     public void setId(int id) {
         if(id < 0){
-            throw new IllegalArgumentException("El ID debe ser mayor a 0.");
+            throw new IllegalArgumentException("El ID no puede ser negativo.");
         }
         this.id =id;
     }
@@ -93,7 +93,7 @@ public abstract class Pelicula implements Vendible {
 
     public void setStock(int stock) {
         if(stock < 0){
-            throw new IllegalArgumentException("El stock debe ser mayor a 0.");
+            throw new IllegalArgumentException("El stock no puede ser negativo.");
         }
         this.stock = stock;
     }
